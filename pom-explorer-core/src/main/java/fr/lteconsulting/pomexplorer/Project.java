@@ -203,6 +203,12 @@ public class Project
 						sb.append( value.substring( end + 1, start ) );
 
 					end = value.indexOf( "}", start );
+					if( end < 0 )
+					{
+						sb.append( value.substring( start ) );
+						end = value.length() - 1;
+						break;
+					}
 
 					String propertyReference = value.substring( start + 2, end );
 					PropertyLocation propertyLocation = resolveProperty( log, propertyReference, projects );
