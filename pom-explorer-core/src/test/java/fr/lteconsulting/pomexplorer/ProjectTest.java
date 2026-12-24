@@ -1,6 +1,5 @@
 package fr.lteconsulting.pomexplorer;
 
-import org.junit.Ignore;
 import org.junit.Test;
 
 import java.io.File;
@@ -143,11 +142,24 @@ public class ProjectTest
 
 	//TODO Regressiontest of https://github.com/ltearno/pom-explorer/issues/65
 	@Test
-	@Ignore
 	public void interpolateValueEx_DollarCurlyBraceButNotAProperty_ReturnsValue()
 	{
 		//arrange
 		String value = "${hello";
+		ProjectContainer projectContainer = mock( ProjectContainer.class );
+		Project testee = new Project( new File( "testSets/dependencyWithExclusion/d.pom" ), true );
+		testee.readPomFile();
+		//act
+		ValueResolution result = testee.interpolateValueEx( value, projectContainer, log );
+		//assert
+		assertThat( result.getResolved() ).isEqualTo( value );
+	}
+
+	@Test
+	public void interpolateValueEx_DollarCurlyBraceInVersion_ReturnsValue()
+	{
+		//arrange
+		String value = "my${world";
 		ProjectContainer projectContainer = mock( ProjectContainer.class );
 		Project testee = new Project( new File( "testSets/dependencyWithExclusion/d.pom" ), true );
 		testee.readPomFile();
